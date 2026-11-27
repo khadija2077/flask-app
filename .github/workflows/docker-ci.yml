@@ -22,8 +22,12 @@ jobs:
       - name: Build Docker image
         run: docker build -t flask-app:v2 .
 
-      - name: Tag Docker image
-        run: docker tag flask-app:v2 ${{ secrets.DOCKER_USERNAME }}/flask-app:v2
+            - name: Tag Docker image
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        run: docker tag flask-app:v2 "${DOCKER_USERNAME}/flask-app:v2"
 
       - name: Push Docker image
-        run: docker push ${{ secrets.DOCKER_USERNAME }}/flask-app:v2
+        env:
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        run: docker push "${DOCKER_USERNAME}/flask-app:v2"
